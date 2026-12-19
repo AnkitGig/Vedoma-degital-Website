@@ -161,6 +161,17 @@ footer.container { padding-top: 24px; padding-bottom: 20px; }
 .f-nav a:hover { color: #8b94ff; }
 .f-meta { font-size: 11px; line-height: 1.8; padding-left: 12px; }
 
+/* FAQ */
+.faq-wrap { max-width: 880px; }
+.faq-list { margin-top: 36px; display: grid; gap: 14px; }
+.faq-item { background: #f8f8fc; border: 1px solid #ececf4; border-radius: 18px; padding: 0 22px; transition: border-color .2s, background .2s; }
+.faq-item[open] { background: #fff; border-color: var(--blue); }
+.faq-q { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 700; font-size: 16px; cursor: pointer; }
+.faq-q::-webkit-details-marker { display: none; }
+.faq-icon { width: 32px; height: 32px; border-radius: 999px; background: var(--lav); color: var(--blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s, background .2s, color .2s; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; }
+.faq-a { padding: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
 /* Responsive */
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; min-height: 0; }

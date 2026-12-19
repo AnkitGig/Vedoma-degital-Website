@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SERVICES } from "@/lib/site";
 import { icons } from "./ServiceIcons";
@@ -14,11 +15,11 @@ export default function Services() {
         <ul className="service-grid">
           {SERVICES.map((s) => (
             <li key={s.id} id={s.id} className={`service-card tone-${s.tone}`}>
-              <a href="#contact" aria-label={`Enquire about ${s.title}`}>
+              <Link href={`/services/${s.id}`} aria-label={`Learn more about ${s.title}`}>
                 <span className="arrow-btn"><ArrowUpRight size={16} /></span>
                 <div className="service-art">{icons[s.id]}</div>
                 <h3>{s.title}</h3>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

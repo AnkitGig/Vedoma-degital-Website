@@ -6,11 +6,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 
 const NAV = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#industries", label: "Industries" },
-  { href: "#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/process", label: "Process" },
+  { href: "/industries", label: "Industries" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -25,18 +25,18 @@ export default function Header() {
 
         <nav aria-label="Primary" className={`nav ${open ? "is-open" : ""}`}>
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)}>
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
               {n.label}
-            </a>
+            </Link>
           ))}
-          <a href="#contact" className="btn btn-black nav-cta-mobile" onClick={() => setOpen(false)}>
+          <Link href="/contact" className="btn btn-black nav-cta-mobile" onClick={() => setOpen(false)}>
             Let&apos;s talk <ArrowUpRight size={14} />
-          </a>
+          </Link>
         </nav>
 
-        <a href="#contact" className="btn btn-black header-cta">
+        <Link href="/contact" className="btn btn-black header-cta">
           Let&apos;s talk <ArrowUpRight size={14} />
-        </a>
+        </Link>
 
         <button
           className="menu-btn"
