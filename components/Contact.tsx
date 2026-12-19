@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
+import { SITE } from "@/lib/site";
 
 const SERVICES = [
   "Social Media Marketing",
@@ -42,6 +43,9 @@ export default function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="container contact-grid">
         <div className="contact-copy">
+          <p className="pill-label contact-pill">
+            <span className="dot" /> Free 15-min discovery call
+          </p>
           <h2 id="contact-title">
             Let&apos;s talk
             <br />
@@ -49,7 +53,7 @@ export default function Contact() {
             <br />
             <span className="blue">growth.</span>
           </h2>
-          <p>Tell us what you&apos;re building.</p>
+          <p className="contact-sub">Tell us what you&apos;re building and we&apos;ll map out a practical plan.</p>
           <svg className="loop" viewBox="0 0 190 80" aria-hidden="true">
             <path
               d="M6 40 C 30 70, 70 70, 80 50 C 90 28, 55 22, 55 44 C 55 66, 120 70, 182 30 M182 30 l-14 -2 M182 30 l-6 12"
@@ -60,9 +64,28 @@ export default function Contact() {
               strokeLinejoin="round"
             />
           </svg>
+
+          <ul className="contact-meta">
+            <li>
+              <span className="contact-meta-icon"><Mail size={15} /></span>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+            <li>
+              <span className="contact-meta-icon"><MapPin size={15} /></span>
+              <span>{SITE.fullAddress}</span>
+            </li>
+            <li>
+              <span className="contact-meta-icon"><Clock size={15} /></span>
+              <span>Replies within 24 hours</span>
+            </li>
+          </ul>
         </div>
 
         <form className="form-card" onSubmit={onSubmit} noValidate>
+          <div className="form-head full">
+            <h3>Send us a brief</h3>
+            <p>Fill in your details and we&apos;ll get right back to you.</p>
+          </div>
           <div className="field">
             <label htmlFor="name">Name</label>
             <input id="name" name="name" placeholder="Your name" autoComplete="name" required />

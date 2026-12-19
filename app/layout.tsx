@@ -82,8 +82,10 @@ const jsonLd = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
+        streetAddress: SITE.streetAddress,
         addressLocality: SITE.city,
         addressRegion: SITE.region,
+        postalCode: SITE.postalCode,
         addressCountry: SITE.country,
       },
       areaServed: [{ "@type": "City", name: "Indore" }, { "@type": "Country", name: "India" }],

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { SITE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -14,12 +15,13 @@ export default function Footer() {
           <Link href="/services">Services</Link>
           <Link href="/process">Process</Link>
           <Link href="/industries">Industries</Link>
+          <Link href="/gallery">Gallery</Link>
           <Link href="/faqs">FAQs</Link>
           <Link href="/contact">Contact</Link>
         </nav>
         <div className="f-meta">
-          <p>Indore, Madhya Pradesh, India</p>
-          <p>© {new Date().getFullYear()} VEDOMA DIGITAL. All rights reserved.</p>
+          <p>{SITE.fullAddress}</p>
+          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

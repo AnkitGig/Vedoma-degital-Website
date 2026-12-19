@@ -4,10 +4,13 @@ export const SITE = {
   tagline: "Where vision becomes visible.",
   description:
     "VEDOMA DIGITAL is an Indore-based digital marketing agency offering social media marketing, paid advertising, SEO & local SEO, website development, content creation and influencer marketing for ambitious businesses.",
+  streetAddress: "Treeinova Technologies, Kanadia Rd, Sector A, Sanvid Nagar",
   city: "Indore",
   region: "Madhya Pradesh",
+  postalCode: "452018",
   country: "IN",
-  email: "hello@vedomadigital.com",
+  fullAddress: "Treeinova Technologies, Kanadia Rd, Sector A, Sanvid Nagar, Indore, Madhya Pradesh 452018",
+  email: "vedomacare@gmail.com",
 };
 
 export const SERVICES = [
@@ -114,6 +117,45 @@ export const FAQS = [
   },
   {
     q: "How do we get started with VEDOMA DIGITAL?",
-    a: "Simply fill out the enquiry form on our website or email us at hello@vedomadigital.com. We will schedule a short discovery call to understand your goals and share a tailored plan.",
+    a: "Simply fill out the enquiry form on our website or email us at vedomacare@gmail.com. We will schedule a short discovery call to understand your goals and share a tailored plan.",
+  },
+] as const;
+
+export const GALLERY = [
+  {
+    src: "/images/gallery/vedoma-team-celebration.jpg",
+    title: "Team Vedoma Digital",
+    category: "Life at Vedoma",
+    alt: "VEDOMA DIGITAL team celebrating together at the Indore office",
+  },
+  {
+    src: "/images/gallery/vedoma-workspace.png",
+    title: "Indore Operations & Studio",
+    category: "Our Workspace",
+    alt: "VEDOMA DIGITAL team working at their desks in the Indore office",
+  },
+  {
+    src: "/images/gallery/creative-shoot.jpg",
+    title: "Product & Brand Shoot",
+    category: "Content & Creatives",
+    alt: "Editorial studio product photography setup with softbox lighting and colorful props",
+  },
+  {
+    src: "/images/gallery/strategy-session.jpg",
+    title: "Campaign Strategy & Analytics",
+    category: "Paid Advertising",
+    alt: "Digital marketing team reviewing campaign moodboards and analytics charts in studio",
+  },
+  {
+    src: "/images/gallery/web-showcase.jpg",
+    title: "Responsive Web Design",
+    category: "Website Development",
+    alt: "Laptop and smartphone displaying a modern brand website on a minimalist desk",
+  },
+  {
+    src: "/images/team.webp",
+    title: "Creative Collaboration",
+    category: "Our Team",
+    alt: "VEDOMA DIGITAL team collaborating on a laptop in the Indore office",
   },
 ] as const;
