@@ -1,0 +1,52 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import Logo from "./Logo";
+
+const NAV = [
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#process", label: "Process" },
+  { href: "#industries", label: "Industries" },
+  { href: "#contact", label: "Contact" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link href="/" aria-label="VEDOMA DIGITAL – home">
+          <Logo />
+        </Link>
+
+        <nav aria-label="Primary" className={`nav ${open ? "is-open" : ""}`}>
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} onClick={() => setOpen(false)}>
+              {n.label}
+            </a>
+          ))}
+          <a href="#contact" className="btn btn-black nav-cta-mobile" onClick={() => setOpen(false)}>
+            Let&apos;s talk <ArrowUpRight size={14} />
+          </a>
+        </nav>
+
+        <a href="#contact" className="btn btn-black header-cta">
+          Let&apos;s talk <ArrowUpRight size={14} />
+        </a>
+
+        <button
+          className="menu-btn"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+    </header>
+  );
+}
