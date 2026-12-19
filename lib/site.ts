@@ -135,27 +135,70 @@ export const GALLERY = [
     alt: "VEDOMA DIGITAL team working at their desks in the Indore office",
   },
   {
-    src: "/images/gallery/creative-shoot.jpg",
-    title: "Product & Brand Shoot",
-    category: "Content & Creatives",
-    alt: "Editorial studio product photography setup with softbox lighting and colorful props",
+    src: "/images/gallery/studio-brainstorm.jpg",
+    title: "Creative Brainstorming",
+    category: "Campaign Planning",
+    alt: "Marketing team brainstorming campaign ideas on a glass whiteboard in the studio",
   },
   {
-    src: "/images/gallery/strategy-session.jpg",
-    title: "Campaign Strategy & Analytics",
+    src: "/images/gallery/video-production.jpg",
+    title: "Reels & Video Production",
+    category: "Content Studio",
+    alt: "Behind-the-scenes studio shoot filming short-form Reels with gimbal and softbox lighting",
+  },
+  {
+    src: "/images/gallery/design-review.jpg",
+    title: "Brand Identity & Design",
+    category: "Visual Systems",
+    alt: "Brand guidelines, color swatches, and packaging mockups on a designer studio desk",
+  },
+  {
+    src: "/images/gallery/analytics-collab.jpg",
+    title: "Performance & Growth Sync",
+    category: "Paid Media Team",
+    alt: "Digital marketing team reviewing live campaign performance charts in the office",
+  },
+] as const;
+
+export const PROJECTS = [
+  {
+    id: "indore-retail-seo",
+    title: "Local SEO & Google Maps Growth",
+    client: "Indore Lifestyle Retail",
+    category: "SEO & Local SEO",
+    metric: "+185% Map & Search Calls",
+    summary:
+      "Optimized Google Business Profile, local citations, and service pages to rank in the top 3 local pack across Indore.",
+    image: "/images/projects/seo-growth.jpg",
+  },
+  {
+    id: "d2c-footwear-ads",
+    title: "Performance Meta & Google Ads",
+    client: "Urban Footwear Brand",
     category: "Paid Advertising",
-    alt: "Digital marketing team reviewing campaign moodboards and analytics charts in studio",
+    metric: "4.2x Return on Ad Spend",
+    summary:
+      "Full-funnel ad creatives, retargeting audiences, and conversion tracking to scale monthly online orders profitably.",
+    image: "/images/projects/paid-ads.jpg",
   },
   {
-    src: "/images/gallery/web-showcase.jpg",
-    title: "Responsive Web Design",
+    id: "corporate-web-launch",
+    title: "High-Converting Brand Website",
+    client: "B2B Services & SaaS",
     category: "Website Development",
-    alt: "Laptop and smartphone displaying a modern brand website on a minimalist desk",
+    metric: "3.4x More Qualified Leads",
+    summary:
+      "Built a fast, mobile-first Next.js website with SEO architecture, service landing pages, and instant enquiry capture.",
+    image: "/images/projects/web-launch.jpg",
   },
   {
-    src: "/images/team.webp",
-    title: "Creative Collaboration",
-    category: "Our Team",
-    alt: "VEDOMA DIGITAL team collaborating on a laptop in the Indore office",
+    id: "skincare-social-launch",
+    title: "Content Shoot & Social Launch",
+    client: "Modern Skincare Studio",
+    category: "Social & Creatives",
+    metric: "250K+ Organic Reach",
+    summary:
+      "Produced studio product photography, Reels, and creator collaborations to build brand awareness and community engagement.",
+    image: "/images/projects/social-launch.jpg",
   },
 ] as const;

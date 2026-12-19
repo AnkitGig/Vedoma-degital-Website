@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import About from "@/components/About";
 import Process from "@/components/Process";
 import Industries from "@/components/Industries";
+import Projects from "@/components/Projects";
 import MediaGallery from "@/components/MediaGallery";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
@@ -21,6 +22,7 @@ export default function Home() {
         <About />
         <Process />
         <Industries />
+        <Projects />
         <MediaGallery />
         <FAQ />
         <Contact />
