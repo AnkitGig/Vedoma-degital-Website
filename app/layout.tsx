@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SITE, SERVICES } from "@/lib/site";
+import QuickEnquiryFab from "@/components/QuickEnquiryFab";
 
 const font = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -128,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <QuickEnquiryFab />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
         {gaId ? (
