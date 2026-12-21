@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { SITE, SERVICES } from "@/lib/site";
 
@@ -16,24 +17,26 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "VEDOMA DIGITAL | Digital Marketing Agency in Indore, India",
+    default: "VEDOMA DIGITAL | Global Digital Marketing & SEO Agency",
     template: "%s | VEDOMA DIGITAL",
   },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: [
+    "digital marketing agency",
+    "international SEO agency",
+    "SEO agency India",
+    "SEO services for small business",
+    "ecommerce SEO services",
+    "technical SEO agency",
+    "Google Ads management agency",
+    "website development agency",
     "digital marketing agency in Indore",
-    "SEO services Indore",
-    "local SEO Indore",
-    "social media marketing Indore",
-    "paid advertising agency",
-    "Google Ads agency Indore",
-    "website development Indore",
-    "influencer marketing India",
-    "content creation agency",
     "VEDOMA DIGITAL",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
@@ -46,13 +49,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE.url,
     siteName: SITE.name,
-    title: "VEDOMA DIGITAL | Where vision becomes visible.",
+    title: "VEDOMA DIGITAL | Digital Marketing That Helps Businesses Grow Worldwide",
     description: SITE.description,
-    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "VEDOMA DIGITAL – Digital marketing agency in Indore" }],
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "VEDOMA DIGITAL – Global Digital Marketing & SEO Agency" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VEDOMA DIGITAL | Digital Marketing Agency in Indore",
+    title: "VEDOMA DIGITAL | Global Digital Marketing & SEO Agency",
     description: SITE.description,
     images: ["/images/og-image.jpg"],
   },
@@ -63,14 +66,14 @@ export const metadata: Metadata = {
   },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
   manifest: "/manifest.webmanifest",
-  // verification: { google: "YOUR_GOOGLE_SEARCH_CONSOLE_CODE" },
+  ...(gscVerification ? { verification: { google: gscVerification } } : {}),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["ProfessionalService", "MarketingAgency"],
+      "@type": ["ProfessionalService", "Organization"],
       "@id": `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
@@ -79,7 +82,6 @@ const jsonLd = {
       logo: `${SITE.url}/icon.svg`,
       image: `${SITE.url}/images/og-image.jpg`,
       email: SITE.email,
-      priceRange: "$$",
       address: {
         "@type": "PostalAddress",
         streetAddress: SITE.streetAddress,
@@ -88,10 +90,18 @@ const jsonLd = {
         postalCode: SITE.postalCode,
         addressCountry: SITE.country,
       },
-      areaServed: [{ "@type": "City", name: "Indore" }, { "@type": "Country", name: "India" }],
+      areaServed: [
+        { "@type": "City", name: "Indore" },
+        { "@type": "Country", name: "India" },
+        { "@type": "Country", name: "United States" },
+        { "@type": "Country", name: "United Kingdom" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "Country", name: "Canada" },
+        { "@type": "Country", name: "Australia" },
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Digital marketing services",
+        name: "SEO and Digital Marketing Services",
         itemListElement: SERVICES.map((s) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: s.title, provider: { "@id": `${SITE.url}/#organization` } },
@@ -104,18 +114,36 @@ const jsonLd = {
       url: SITE.url,
       name: SITE.name,
       publisher: { "@id": `${SITE.url}/#organization` },
-      inLanguage: "en-IN",
+      inLanguage: "en",
     },
   ],
 };
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={font.variable}>
+    <html lang="en" className={font.variable}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+        {gaId ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        ) : null}
+
+        {gtmId ? (
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
+          </Script>
+        ) : null}
       </body>
     </html>
   );

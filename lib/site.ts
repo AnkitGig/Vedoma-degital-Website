@@ -3,7 +3,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.vedomadigital.com",
   tagline: "Where vision becomes visible.",
   description:
-    "VEDOMA DIGITAL is an Indore-based digital marketing agency offering social media marketing, paid advertising, SEO & local SEO, website development, content creation and influencer marketing for ambitious businesses.",
+    "VEDOMA DIGITAL helps businesses in India and worldwide grow through strategic SEO, performance marketing, social media campaigns and high-converting websites.",
   streetAddress: "Treeinova Technologies, Kanadia Rd, Sector A, Sanvid Nagar",
   city: "Indore",
   region: "Madhya Pradesh",
@@ -14,6 +14,32 @@ export const SITE = {
 };
 
 export const SERVICES = [
+  {
+    id: "seo",
+    title: "Search Engine Optimization",
+    tone: "sky",
+    summary:
+      "Full-funnel organic search growth covering technical SEO, on-page optimization, content strategy, local SEO, ecommerce SEO, and international SEO.",
+    highlights: [
+      "Technical SEO audits & Core Web Vitals",
+      "Search-intent keyword research & mapping",
+      "On-page, off-page & authority link building",
+      "Local, ecommerce & multi-country SEO",
+    ],
+  },
+  {
+    id: "google-ads",
+    title: "Google Ads Management",
+    tone: "peach",
+    summary:
+      "High-intent Search, Shopping, Performance Max, and YouTube campaigns engineered for qualified leads and measurable return on ad spend.",
+    highlights: [
+      "Google Search, Shopping & Performance Max",
+      "Conversion tracking & GA4 attribution",
+      "Negative keyword & bid efficiency",
+      "Landing page alignment & A/B testing",
+    ],
+  },
   {
     id: "social-media-marketing",
     title: "Social Media Marketing",
@@ -28,32 +54,6 @@ export const SERVICES = [
     ],
   },
   {
-    id: "paid-advertising",
-    title: "Paid Advertising",
-    tone: "peach",
-    summary:
-      "Performance-focused Meta Ads and Google Ads campaigns designed to drive qualified leads, sales, and measurable return on ad spend.",
-    highlights: [
-      "Google Search, Display & YouTube campaigns",
-      "Meta (Instagram & Facebook) lead & conversion ads",
-      "Audience targeting, A/B creative testing & retargeting",
-      "Conversion tracking & ROI-focused optimization",
-    ],
-  },
-  {
-    id: "seo-local-seo",
-    title: "SEO & Local SEO",
-    tone: "sky",
-    summary:
-      "Rank higher on Google Search and Google Maps so customers in Indore and across India find your business when they are ready to buy.",
-    highlights: [
-      "Technical SEO audits & on-page optimization",
-      "Google Business Profile & local map pack growth",
-      "Keyword research & search-intent content",
-      "Local citations & authority link building",
-    ],
-  },
-  {
     id: "website-development",
     title: "Website Development",
     tone: "mint",
@@ -63,20 +63,20 @@ export const SERVICES = [
       "Custom responsive design & clean UX",
       "SEO-ready structure & fast Core Web Vitals",
       "Landing pages for ad campaigns & lead capture",
-      "Analytics, forms & CRM/WhatsApp integration",
+      "Analytics, forms & CRM integration",
     ],
   },
   {
-    id: "content-creatives",
-    title: "Content & Creatives",
+    id: "content-marketing",
+    title: "Content Marketing",
     tone: "yellow",
     summary:
-      "Scroll-stopping visuals, copywriting, and campaign creatives that communicate your brand clearly and stand out in crowded feeds.",
+      "Research-backed SEO articles, landing page copy, and brand messaging designed to earn organic search traffic and convert readers.",
     highlights: [
-      "Brand voice, ad copy & website messaging",
-      "Static graphics, carousels & campaign kits",
-      "Short-form video concepts & motion creatives",
-      "Consistent visual systems across channels",
+      "Topic clusters & editorial roadmaps",
+      "Long-form SEO guides & commercial copy",
+      "Creative direction & visual brand assets",
+      "Conversion-focused messaging systems",
     ],
   },
   {
@@ -97,27 +97,27 @@ export const SERVICES = [
 export const FAQS = [
   {
     q: "What services does VEDOMA DIGITAL offer?",
-    a: "VEDOMA DIGITAL is a full-service digital marketing agency in Indore offering Social Media Marketing, Paid Advertising (Google Ads & Meta Ads), SEO & Local SEO, Website Development, Content & Creatives, and Influencer Marketing.",
+    a: "VEDOMA DIGITAL is an India-based global digital marketing agency specializing in Search Engine Optimization (Technical, On-Page, Off-Page, Local, Ecommerce, and International SEO), Google Ads Management, Social Media Marketing, Website Development, Content Marketing, Graphic Design, and Influencer Marketing.",
   },
   {
-    q: "Do you work only with businesses in Indore, or across India?",
-    a: "While our studio is based in Indore, Madhya Pradesh, we partner with ambitious brands, startups, and local businesses across India.",
+    q: "Do you work only with businesses in Indore, or with clients globally?",
+    a: "Our studio is based in Indore, India, and we work with businesses across India (Mumbai, Delhi, Bangalore, Hyderabad, Pune, Bhopal, Indore) as well as international clients in the USA, United Kingdom, UAE, Canada, and Australia.",
   },
   {
-    q: "How long does SEO take to show results?",
-    a: "Local SEO improvements like Google Business Profile visibility often show traction within 4–8 weeks, while competitive organic keyword rankings typically build measurable momentum over 3–6 months.",
+    q: "How long does SEO take to show measurable results?",
+    a: "Technical fixes and Local SEO improvements such as Google Business Profile optimization can show early traction within 4–8 weeks. Competitive organic keyword rankings and compounding content growth typically build over 3–6 months depending on your market and starting authority.",
   },
   {
-    q: "Can you manage both ad creatives and paid campaign budgets?",
-    a: "Yes. We handle everything from strategy, ad copy, and visuals to audience targeting, conversion tracking, and ongoing optimization for Meta and Google Ads.",
+    q: "Are ad spend and third-party tools included in your agency fees?",
+    a: "No. Agency management retainers are separate from your Google Ads or Meta Ads media budget, applicable taxes (such as GST where applicable), and third-party software or hosting subscriptions.",
   },
   {
-    q: "Do you build SEO-friendly websites and landing pages?",
-    a: "Yes. We design and develop fast, mobile-first websites and high-converting landing pages with clean structure, analytics tracking, and lead capture forms.",
+    q: "Do you build SEO-friendly websites and conversion-focused landing pages?",
+    a: "Yes. We build fast, mobile-first Next.js and modern web applications with clean semantic HTML, structured data, Core Web Vitals optimization, and validated lead capture forms.",
   },
   {
     q: "How do we get started with VEDOMA DIGITAL?",
-    a: "Simply fill out the enquiry form on our website or email us at vedomacare@gmail.com. We will schedule a short discovery call to understand your goals and share a tailored plan.",
+    a: "Use our enquiry form to request a Free SEO Audit or book a 15-minute discovery call, or email us at vedomacare@gmail.com. We will review your current website and share a practical roadmap.",
   },
 ] as const;
 
@@ -164,41 +164,127 @@ export const PROJECTS = [
   {
     id: "indore-retail-seo",
     title: "Local SEO & Google Maps Growth",
-    client: "Indore Lifestyle Retail",
+    client: "Demo Project · Lifestyle Retail",
     category: "SEO & Local SEO",
-    metric: "+185% Map & Search Calls",
+    metric: "Illustrative Local Pack Strategy",
     summary:
-      "Optimized Google Business Profile, local citations, and service pages to rank in the top 3 local pack across Indore.",
+      "Structured Google Business Profile optimization, local citations, and city-level landing pages designed to improve local map visibility.",
     image: "/images/projects/seo-growth.jpg",
   },
   {
     id: "d2c-footwear-ads",
     title: "Performance Meta & Google Ads",
-    client: "Urban Footwear Brand",
+    client: "Demo Project · D2C Footwear",
     category: "Paid Advertising",
-    metric: "4.2x Return on Ad Spend",
+    metric: "Full-Funnel Paid Media Architecture",
     summary:
-      "Full-funnel ad creatives, retargeting audiences, and conversion tracking to scale monthly online orders profitably.",
+      "Search, Shopping, and retargeting campaign structure with conversion tracking and creative testing for ecommerce growth.",
     image: "/images/projects/paid-ads.jpg",
   },
   {
     id: "corporate-web-launch",
     title: "High-Converting Brand Website",
-    client: "B2B Services & SaaS",
+    client: "Demo Project · B2B & SaaS",
     category: "Website Development",
-    metric: "3.4x More Qualified Leads",
+    metric: "Core Web Vitals & Lead Capture",
     summary:
-      "Built a fast, mobile-first Next.js website with SEO architecture, service landing pages, and instant enquiry capture.",
+      "Fast, mobile-first Next.js website architecture with technical SEO foundations, service landing pages, and qualified enquiry forms.",
     image: "/images/projects/web-launch.jpg",
   },
   {
     id: "skincare-social-launch",
     title: "Content Shoot & Social Launch",
-    client: "Modern Skincare Studio",
+    client: "Demo Project · Skincare Brand",
     category: "Social & Creatives",
-    metric: "250K+ Organic Reach",
+    metric: "Omnichannel Brand Launch",
     summary:
-      "Produced studio product photography, Reels, and creator collaborations to build brand awareness and community engagement.",
+      "Coordinated studio product photography, Reels production, and creator partnerships to build consistent brand awareness.",
     image: "/images/projects/social-launch.jpg",
   },
+] as const;
+
+export type CurrencyCode = "INR" | "USD" | "GBP" | "AED" | "CAD" | "AUD";
+
+export const PRICING_CURRENCIES: Array<{ code: CurrencyCode; label: string; region: string }> = [
+  { code: "INR", label: "INR (₹)", region: "India" },
+  { code: "USD", label: "USD ($)", region: "USA & Global" },
+  { code: "GBP", label: "GBP (£)", region: "United Kingdom" },
+  { code: "AED", label: "AED", region: "UAE" },
+  { code: "CAD", label: "CAD ($)", region: "Canada" },
+  { code: "AUD", label: "AUD ($)", region: "Australia" },
+];
+
+export const PRICING_PLANS = [
+  {
+    id: "seo-management",
+    name: "SEO Management",
+    badge: "Primary Growth Service",
+    summary:
+      "End-to-end technical SEO, on-page optimization, keyword mapping, content roadmap, and monthly reporting.",
+    ranges: {
+      INR: "₹15,000 – ₹40,000 / mo",
+      USD: "$500 – $1,250 / mo",
+      GBP: "£400 – £1,000 / mo",
+      AED: "AED 1,850 – AED 4,600 / mo",
+      CAD: "CAD 680 – CAD 1,700 / mo",
+      AUD: "AUD 750 – AUD 1,900 / mo",
+    },
+    includes: [
+      "Technical SEO audit & ongoing crawl health",
+      "Keyword research & search-intent mapping",
+      "On-page optimization & internal linking",
+      "Monthly performance & GSC reporting",
+    ],
+  },
+  {
+    id: "google-ads-management",
+    name: "Google Ads Management",
+    badge: "High-Intent Leads",
+    summary:
+      "Search, Shopping, and Performance Max campaign setup, bid optimization, and conversion tracking.",
+    ranges: {
+      INR: "₹10,000 – ₹25,000 / mo",
+      USD: "$300 – $900 / mo",
+      GBP: "£240 – £720 / mo",
+      AED: "AED 1,100 – AED 3,300 / mo",
+      CAD: "CAD 410 – CAD 1,220 / mo",
+      AUD: "AUD 450 – AUD 1,350 / mo",
+    },
+    includes: [
+      "Campaign architecture & keyword filtering",
+      "Ad copywriting & extension setup",
+      "GA4 & conversion event tracking",
+      "Weekly bid & budget efficiency reviews",
+    ],
+  },
+  {
+    id: "social-media-management",
+    name: "Social Media Management",
+    badge: "Brand & Community",
+    summary:
+      "Monthly content calendars, creative design, Reels/carousel production guidance, and channel management.",
+    ranges: {
+      INR: "₹10,000 – ₹25,000 / mo",
+      USD: "$300 – $700 / mo",
+      GBP: "£240 – £560 / mo",
+      AED: "AED 1,100 – AED 2,575 / mo",
+      CAD: "CAD 410 – CAD 950 / mo",
+      AUD: "AUD 450 – AUD 1,050 / mo",
+    },
+    includes: [
+      "Monthly editorial & campaign calendar",
+      "Platform-native graphics & copywriting",
+      "Publishing & community engagement",
+      "Monthly reach & engagement insights",
+    ],
+  },
+] as const;
+
+export const MARKET_HUBS = [
+  { name: "India", href: "/india", code: "IN", note: "Indore, Bhopal, Mumbai, Delhi, Bangalore, Hyderabad, Pune" },
+  { name: "United States", href: "/usa", code: "US", note: "SaaS, Ecommerce, B2B & Small Business SEO" },
+  { name: "United Kingdom", href: "/uk", code: "UK", note: "London & UK-wide Organic Search & Paid Media" },
+  { name: "United Arab Emirates", href: "/uae", code: "AE", note: "Dubai & UAE Real Estate, Hospitality & Ecommerce" },
+  { name: "Canada", href: "/canada", code: "CA", note: "Toronto, Vancouver & National Growth Campaigns" },
+  { name: "Australia", href: "/australia", code: "AU", note: "Sydney, Melbourne & Local Service SEO" },
 ] as const;

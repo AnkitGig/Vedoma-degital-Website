@@ -6,11 +6,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 
 const NAV = [
-  { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/process", label: "Process" },
   { href: "/industries", label: "Industries" },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -30,13 +30,13 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href="/contact" className="btn btn-black nav-cta-mobile" onClick={() => setOpen(false)}>
-            Let&apos;s talk <ArrowUpRight size={14} />
+          <Link href="/contact?intent=free-seo-audit" className="btn btn-black nav-cta-mobile" onClick={() => setOpen(false)}>
+            Free SEO Audit <ArrowUpRight size={14} />
           </Link>
         </nav>
 
-        <Link href="/contact" className="btn btn-black header-cta">
-          Let&apos;s talk <ArrowUpRight size={14} />
+        <Link href="/contact?intent=free-seo-audit" className="btn btn-black header-cta">
+          Free SEO Audit <ArrowUpRight size={14} />
         </Link>
 
         <button

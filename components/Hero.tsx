@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Heart, Sparkle } from "lucide-react";
 
 export default function Hero() {
@@ -7,16 +8,13 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="pill-label">
-            <span className="dot" /> Digital marketing agency · Indore, India
+            <span className="dot" /> India-based Global Digital Marketing &amp; SEO Agency
           </p>
 
-          <h1 id="hero-title">
-            Where vision
-            <br />
-            becomes
-            <br />
+          <h1 id="hero-title" className="hero-h1-global">
+            Digital Marketing That Helps Businesses{" "}
             <span className="blue underline-wrap">
-              visible.
+              Grow Worldwide
               <svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M2 12 C 50 2, 120 2, 218 8" fill="none" stroke="#2330f5" strokeWidth="4" strokeLinecap="round" />
               </svg>
@@ -24,17 +22,20 @@ export default function Hero() {
           </h1>
 
           <p className="hero-sub">
-            We help ambitious businesses build stronger digital identities, connect with the right audiences and turn
-            online attention into meaningful growth.
+            VEDOMA DIGITAL helps businesses in India and worldwide grow through strategic SEO, performance marketing,
+            social media campaigns and high-converting websites.
           </p>
 
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-blue">
-              Start a conversation <ArrowUpRight size={14} />
-            </a>
-            <a href="#services" className="ghost-link">
-              <span className="circle"><ArrowDown size={16} /></span> Our services
-            </a>
+            <Link href="/contact?intent=free-seo-audit" className="btn btn-blue">
+              Get a Free SEO Audit <ArrowUpRight size={14} />
+            </Link>
+            <Link href="/services" className="ghost-link">
+              <span className="circle">
+                <ArrowDown size={16} />
+              </span>{" "}
+              Explore Our Services
+            </Link>
           </div>
         </div>
 
@@ -42,7 +43,7 @@ export default function Hero() {
           <div className="blob" aria-hidden="true" />
           <Image
             src="/images/hero.webp"
-            alt="Smiling woman wearing headphones and a blue jacket"
+            alt="VEDOMA DIGITAL strategist representing global digital marketing growth"
             fill
             priority
             sizes="(max-width: 900px) 100vw, 50vw"
@@ -60,7 +61,7 @@ export default function Hero() {
             <Heart size={34} fill="#fff" color="#fff" />
           </div>
           <div className="float-card shoe-card">
-            <Image src="/images/shoe.webp" alt="Orange sneaker" width={220} height={220} />
+            <Image src="/images/shoe.webp" alt="Ecommerce product marketing creative" width={220} height={220} />
           </div>
         </div>
       </div>
