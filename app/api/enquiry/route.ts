@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SITE } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -84,7 +85,52 @@ export async function POST(req: Request) {
     receivedAt: new Date().toISOString(),
   };
 
-  // Optional webhook forwarding (e.g. Zapier, Make, Slack, or CRM)
+  let delivered = false;
+
+  // 1. Optional direct email delivery via Resend REST API (no extra npm package needed)
+  const resendKey = process.env.RESEND_API_KEY;
+  if (resendKey) {
+    const toEmail = process.env.ENQUIRY_TO_EMAIL || SITE.email;
+    const fromEmail = process.env.RESEND_FROM_EMAIL || "VEDOMA DIGITAL <onboarding@resend.dev>";
+    try {
+      const emailRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: email,
+          subject: `[${enquiryType}] ${service} – ${name}${companyName ? ` (${companyName})` : ""}`,
+          text: [
+            `Type: ${enquiryType}`,
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Company: ${companyName || "-"}`,
+            `Website: ${website || "-"}`,
+            `Country: ${country || "-"}`,
+            `Service: ${service}`,
+            `Budget: ${budget || "-"}`,
+            `Received: ${record.receivedAt}`,
+            "",
+            "Message:",
+            message,
+          ].join("\n"),
+        }),
+      });
+      if (emailRes.ok) {
+        delivered = true;
+      } else {
+        console.error("Resend email failed:", emailRes.status, await emailRes.text());
+      }
+    } catch (err) {
+      console.error("Resend email error:", err);
+    }
+  }
+
+  // 2. Optional webhook forwarding (Zapier, Make, Slack, or CRM)
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhookUrl) {
     try {
@@ -93,14 +139,18 @@ export async function POST(req: Request) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(record),
       });
-      if (!upstream.ok) {
+      if (upstream.ok) {
+        delivered = true;
+      } else {
         console.error("Enquiry webhook failed:", upstream.status);
       }
     } catch (err) {
       console.error("Enquiry webhook error:", err);
     }
-  } else {
-    console.log("New VEDOMA DIGITAL enquiry (configure ENQUIRY_WEBHOOK_URL or email provider):", record);
+  }
+
+  if (!delivered) {
+    console.log("New VEDOMA DIGITAL enquiry (configure RESEND_API_KEY or ENQUIRY_WEBHOOK_URL):", record);
   }
 
   return NextResponse.json({ ok: true });
