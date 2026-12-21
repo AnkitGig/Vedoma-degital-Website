@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { PROJECTS } from "@/lib/site";
 
 export default function Projects() {
@@ -11,12 +11,12 @@ export default function Projects() {
           <div>
             <p className="eyebrow">Our Work</p>
             <h2 id="projects-title" className="h2 h2-md">
-              Selected projects &amp; <span className="blue">results.</span>
+              Selected live websites &amp; <span className="blue">client work.</span>
             </h2>
           </div>
-          <p className="gallery-sub">
-            Campaigns, websites, and growth systems built for ambitious brands.
-          </p>
+          <Link href="/case-studies" className="project-link">
+            View detailed project breakdowns <ArrowUpRight size={15} />
+          </Link>
         </div>
 
         <ul className="projects-grid">
@@ -38,9 +38,20 @@ export default function Projects() {
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.summary}</p>
-                <Link href="/contact" className="project-link">
-                  Discuss a similar project <ArrowUpRight size={15} />
-                </Link>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginTop: "18px" }}>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                    style={{ marginTop: 0 }}
+                  >
+                    Visit live website <ExternalLink size={14} />
+                  </a>
+                  <Link href="/contact" className="project-link" style={{ marginTop: 0 }}>
+                    Discuss a similar project <ArrowUpRight size={15} />
+                  </Link>
+                </div>
               </div>
             </li>
           ))}

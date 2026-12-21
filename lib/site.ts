@@ -162,44 +162,37 @@ export const GALLERY = [
 
 export const PROJECTS = [
   {
-    id: "indore-retail-seo",
-    title: "Local SEO & Google Maps Growth",
-    client: "Demo Project · Lifestyle Retail",
-    category: "SEO & Local SEO",
-    metric: "Illustrative Local Pack Strategy",
+    id: "white-teak-lighting",
+    title: "The White Teak Company",
+    client: "Live Client Website · Luxury Lighting & Decor",
+    category: "Website Development · Ecommerce",
+    metric: "Pan-India Luxury Retail",
+    liveUrl: "https://www.whiteteak.com/",
     summary:
-      "Structured Google Business Profile optimization, local citations, and city-level landing pages designed to improve local map visibility.",
-    image: "/images/projects/seo-growth.jpg",
+      "Multi-category luxury decorative lighting and home decor ecommerce platform with store locator across Bangalore, Mumbai, Delhi, Hyderabad, Pune, and more.",
+    image: "/images/projects/whiteteak.png",
   },
   {
-    id: "d2c-footwear-ads",
-    title: "Performance Meta & Google Ads",
-    client: "Demo Project · D2C Footwear",
-    category: "Paid Advertising",
-    metric: "Full-Funnel Paid Media Architecture",
+    id: "dr-mukesh-homeopathy",
+    title: "Dr. Mukesh Sharma Holistic Homeopathy",
+    client: "Live Client Website · Healthcare & Global Clinic",
+    category: "Website Development · Healthcare",
+    metric: "Global Patient Consultations",
+    liveUrl: "https://www.drmukesh.com/",
     summary:
-      "Search, Shopping, and retargeting campaign structure with conversion tracking and creative testing for ecommerce growth.",
-    image: "/images/projects/paid-ads.jpg",
+      "Patient-centric healthcare website featuring structured treatment categories, condition pages (Autism, ADHD, Dermatology, Neurology), and direct appointment booking.",
+    image: "/images/projects/drmukesh.png",
   },
   {
-    id: "corporate-web-launch",
-    title: "High-Converting Brand Website",
-    client: "Demo Project · B2B & SaaS",
-    category: "Website Development",
-    metric: "Core Web Vitals & Lead Capture",
+    id: "raise-engineering",
+    title: "RAISE Engineering",
+    client: "Live Client Website · Structural & Construction",
+    category: "Website Development · India & USA",
+    metric: "India & USA Portfolio",
+    liveUrl: "https://raseengineers.com/",
     summary:
-      "Fast, mobile-first Next.js website architecture with technical SEO foundations, service landing pages, and qualified enquiry forms.",
-    image: "/images/projects/web-launch.jpg",
-  },
-  {
-    id: "skincare-social-launch",
-    title: "Content Shoot & Social Launch",
-    client: "Demo Project · Skincare Brand",
-    category: "Social & Creatives",
-    metric: "Omnichannel Brand Launch",
-    summary:
-      "Coordinated studio product photography, Reels production, and creator partnerships to build consistent brand awareness.",
-    image: "/images/projects/social-launch.jpg",
+      "Corporate engineering and architectural portfolio showcasing residential, commercial, and high-rise structural projects across Indore, India, and New York, USA.",
+    image: "/images/projects/raise-engineering.png",
   },
 ] as const;
 

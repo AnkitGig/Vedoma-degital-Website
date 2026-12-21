@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertCircle, ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Contact from "@/components/Contact";
@@ -56,13 +56,35 @@ export default function CaseStudyDetailPage({ params }: Props) {
             <h1 id="cs-detail-title" className="h2" style={{ marginTop: "8px" }}>
               {cs.title}
             </h1>
-            <p className="page-hero-lead">{cs.objective}</p>
+            <p className="page-hero-lead">{cs.overview || cs.objective}</p>
 
             <div className="project-media" style={{ marginTop: "28px", borderRadius: "24px", maxHeight: "420px" }}>
               <Image src={cs.image} alt={cs.title} fill sizes="100vw" />
             </div>
           </div>
         </section>
+
+        {cs.highlights && cs.highlights.length > 0 ? (
+          <section className="section">
+            <div className="container two-col-cards">
+              {cs.highlights.map((group) => (
+                <div key={group.label} className="info-panel">
+                  <h2>{group.label}</h2>
+                  <ul className="bullet-list">
+                    {group.items.map((item) => (
+                      <li key={item}>
+                        <span className="check">
+                          <Check size={13} strokeWidth={3} />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="section">
           <div className="container two-col-cards">
@@ -114,6 +136,11 @@ export default function CaseStudyDetailPage({ params }: Props) {
               <h2>Outcome &amp; Transparency Note</h2>
               <p style={{ fontSize: "15px", color: "var(--muted)", lineHeight: 1.65 }}>{cs.illustrativeOutcome}</p>
               <div style={{ marginTop: "18px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                {cs.liveUrl ? (
+                  <a href={cs.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-blue">
+                    Visit live website <ExternalLink size={14} />
+                  </a>
+                ) : null}
                 <a href="#contact" className="btn btn-blue">
                   Request a similar plan <ArrowUpRight size={14} />
                 </a>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import Header from "@/components/Header";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Contact from "@/components/Contact";
@@ -10,11 +10,11 @@ import { CASE_STUDIES } from "@/lib/case-studies-data";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Case Studies & Growth Blueprints",
+  title: "Case Studies & Live Client Websites",
   description:
-    "Explore VEDOMA DIGITAL SEO, Google Ads, and Next.js website blueprints showing how we structure strategy, execution, and measurable reporting.",
+    "Explore live websites developed by VEDOMA DIGITAL across Ecommerce (The White Teak Company), Healthcare (Dr. Mukesh Sharma), and Engineering (RAISE Engineering).",
   path: "/case-studies",
-  keywords: ["SEO case studies", "digital marketing blueprints", "VEDOMA DIGITAL work"],
+  keywords: ["VEDOMA DIGITAL portfolio", "live client websites", "website development case studies"],
 });
 
 export default function CaseStudiesPage() {
@@ -25,13 +25,13 @@ export default function CaseStudiesPage() {
         <section className="section page-hero" aria-labelledby="cs-title">
           <div className="container">
             <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Case Studies", href: "/case-studies" }]} />
-            <p className="eyebrow">Case Studies &amp; Blueprints</p>
+            <p className="eyebrow">Live Client Work</p>
             <h1 id="cs-title" className="h2">
-              Structured strategies for <span className="blue">measurable growth.</span>
+              Real websites built for <span className="blue">ambitious brands.</span>
             </h1>
             <p className="page-hero-lead">
-              Below are clearly labeled illustrative project blueprints demonstrating our SEO, paid advertising, and
-              website engineering workflows. Verified client case studies are published only with client permission.
+              Explore live production websites developed by our team across luxury ecommerce, global healthcare, and
+              international structural engineering.
             </p>
 
             <ul className="projects-grid">
@@ -39,18 +39,31 @@ export default function CaseStudiesPage() {
                 <li key={cs.slug} className="project-card">
                   <div className="project-media">
                     <Image src={cs.image} alt={cs.title} fill sizes="(max-width: 768px) 100vw, 50vw" />
-                    <span className="project-metric">{cs.isDemo ? "Demo Blueprint" : cs.market}</span>
+                    <span className="project-metric">{cs.isDemo ? "Demo Blueprint" : "Live Client Website"}</span>
                   </div>
                   <div className="project-body">
                     <div className="project-top">
                       <span className="gallery-tag">{cs.industry}</span>
-                      <span className="project-client">{cs.clientLabel}</span>
+                      <span className="project-client">{cs.market}</span>
                     </div>
                     <h3>{cs.title}</h3>
                     <p>{cs.objective}</p>
-                    <Link href={`/case-studies/${cs.slug}`} className="project-link">
-                      Read full blueprint <ArrowUpRight size={15} />
-                    </Link>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginTop: "18px" }}>
+                      <Link href={`/case-studies/${cs.slug}`} className="project-link" style={{ marginTop: 0 }}>
+                        View breakdown <ArrowUpRight size={15} />
+                      </Link>
+                      {cs.liveUrl ? (
+                        <a
+                          href={cs.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link"
+                          style={{ marginTop: 0 }}
+                        >
+                          Visit live site <ExternalLink size={14} />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 </li>
               ))}
