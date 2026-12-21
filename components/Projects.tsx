@@ -19,15 +19,20 @@ export default function Projects() {
           </Link>
         </div>
 
-        <ul className="projects-grid">
+        <ul className="projects-grid projects-grid-3">
           {PROJECTS.map((project) => (
             <li key={project.id} className="project-card">
+              <div className="cs-preview-bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
               <div className="project-media">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
                 <span className="project-metric">{project.metric}</span>
               </div>

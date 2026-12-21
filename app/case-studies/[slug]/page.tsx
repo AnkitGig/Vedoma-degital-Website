@@ -50,103 +50,126 @@ export default function CaseStudyDetailPage({ params }: Props) {
                 { name: cs.title, href: `/case-studies/${cs.slug}` },
               ]}
             />
-            <span className="gallery-tag">
-              {cs.clientLabel} · {cs.market}
-            </span>
-            <h1 id="cs-detail-title" className="h2" style={{ marginTop: "8px" }}>
-              {cs.title}
-            </h1>
-            <p className="page-hero-lead">{cs.overview || cs.objective}</p>
 
-            <div className="project-media" style={{ marginTop: "28px", borderRadius: "24px", maxHeight: "420px" }}>
-              <Image src={cs.image} alt={cs.title} fill sizes="100vw" />
-            </div>
-          </div>
-        </section>
+            <div className="cs-hero-grid">
+              <div>
+                <span className="gallery-tag">{cs.clientLabel}</span>
+                <h1 id="cs-detail-title" className="h2 h2-md" style={{ marginTop: "8px" }}>
+                  {cs.title}
+                </h1>
+                <p className="page-hero-lead" style={{ marginTop: "14px" }}>
+                  {cs.overview || cs.objective}
+                </p>
 
-        {cs.highlights && cs.highlights.length > 0 ? (
-          <section className="section">
-            <div className="container two-col-cards">
-              {cs.highlights.map((group) => (
-                <div key={group.label} className="info-panel">
-                  <h2>{group.label}</h2>
-                  <ul className="bullet-list">
-                    {group.items.map((item) => (
-                      <li key={item}>
-                        <span className="check">
-                          <Check size={13} strokeWidth={3} />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="cs-meta-pills">
+                  <span className="city-pill">{cs.industry}</span>
+                  <span className="city-pill">{cs.market}</span>
                 </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
 
-        <section className="section">
-          <div className="container two-col-cards">
-            <div className="info-panel">
-              <h2>Challenges Addressed</h2>
-              <ul className="bullet-list">
-                {cs.challenges.map((c) => (
-                  <li key={c}>
-                    <AlertCircle size={16} className="blue" style={{ flexShrink: 0, marginTop: "3px" }} aria-hidden="true" />
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <div className="page-actions" style={{ marginTop: "22px" }}>
+                  {cs.liveUrl ? (
+                    <a href={cs.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-blue">
+                      Visit live website <ExternalLink size={14} />
+                    </a>
+                  ) : null}
+                  <a href="#contact" className="btn btn-black">
+                    Request a similar website <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </div>
 
-            <div className="info-panel">
-              <h2>Strategy &amp; Execution</h2>
-              <ul className="bullet-list">
-                {cs.strategy.map((s) => (
-                  <li key={s}>
-                    <span className="check">
-                      <Check size={13} strokeWidth={3} />
-                    </span>
-                    <span>{s}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="cs-preview-frame">
+                <div className="cs-preview-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="cs-preview-img">
+                  <Image src={cs.image} alt={cs.title} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="section">
-          <div className="container two-col-cards">
-            <div className="info-panel">
-              <h2>Work Delivered</h2>
-              <ul className="bullet-list">
-                {cs.workDelivered.map((w) => (
-                  <li key={w}>
-                    <span className="check">
-                      <Check size={13} strokeWidth={3} />
-                    </span>
-                    <span>{w}</span>
-                  </li>
+        <section className="section" style={{ paddingTop: "20px" }}>
+          <div className="container cs-cards-stack">
+            {cs.highlights && cs.highlights.length > 0 ? (
+              <div className="two-col-cards" style={{ marginTop: 0 }}>
+                {cs.highlights.map((group) => (
+                  <div key={group.label} className="info-panel">
+                    <h2>{group.label}</h2>
+                    <ul className="bullet-list">
+                      {group.items.map((item) => (
+                        <li key={item}>
+                          <span className="check">
+                            <Check size={13} strokeWidth={3} />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
+            ) : null}
+
+            <div className="two-col-cards" style={{ marginTop: 0 }}>
+              <div className="info-panel">
+                <h2>Challenges Addressed</h2>
+                <ul className="bullet-list">
+                  {cs.challenges.map((c) => (
+                    <li key={c}>
+                      <AlertCircle
+                        size={16}
+                        className="blue"
+                        style={{ flexShrink: 0, marginTop: "3px" }}
+                        aria-hidden="true"
+                      />
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="info-panel">
+                <h2>Strategy &amp; Execution</h2>
+                <ul className="bullet-list">
+                  {cs.strategy.map((s) => (
+                    <li key={s}>
+                      <span className="check">
+                        <Check size={13} strokeWidth={3} />
+                      </span>
+                      <span>{s}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div className="info-panel">
-              <h2>Outcome &amp; Transparency Note</h2>
-              <p style={{ fontSize: "15px", color: "var(--muted)", lineHeight: 1.65 }}>{cs.illustrativeOutcome}</p>
-              <div style={{ marginTop: "18px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                {cs.liveUrl ? (
-                  <a href={cs.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-blue">
-                    Visit live website <ExternalLink size={14} />
-                  </a>
-                ) : null}
-                <a href="#contact" className="btn btn-blue">
-                  Request a similar plan <ArrowUpRight size={14} />
-                </a>
-                <Link href="/case-studies" className="btn btn-black">
-                  <ArrowLeft size={14} /> All Case Studies
-                </Link>
+            <div className="two-col-cards" style={{ marginTop: 0 }}>
+              <div className="info-panel">
+                <h2>Work Delivered</h2>
+                <ul className="bullet-list">
+                  {cs.workDelivered.map((w) => (
+                    <li key={w}>
+                      <span className="check">
+                        <Check size={13} strokeWidth={3} />
+                      </span>
+                      <span>{w}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="info-panel">
+                <h2>Live Status &amp; Next Step</h2>
+                <p style={{ fontSize: "15px", color: "var(--muted)", lineHeight: 1.65 }}>{cs.illustrativeOutcome}</p>
+                <div style={{ marginTop: "18px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                  <Link href="/case-studies" className="city-pill" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <ArrowLeft size={14} /> Back to all case studies
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

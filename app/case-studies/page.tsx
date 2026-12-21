@@ -34,21 +34,23 @@ export default function CaseStudiesPage() {
               international structural engineering.
             </p>
 
-            <ul className="projects-grid">
+            <ul className="projects-grid projects-grid-3">
               {CASE_STUDIES.map((cs) => (
                 <li key={cs.slug} className="project-card">
+                  <div className="cs-preview-bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
                   <div className="project-media">
-                    <Image src={cs.image} alt={cs.title} fill sizes="(max-width: 768px) 100vw, 50vw" />
-                    <span className="project-metric">{cs.isDemo ? "Demo Blueprint" : "Live Client Website"}</span>
+                    <Image src={cs.image} alt={cs.title} fill sizes="(max-width: 768px) 100vw, 33vw" />
+                    <span className="project-metric">{cs.isDemo ? "Demo Blueprint" : "Live Website"}</span>
                   </div>
                   <div className="project-body">
-                    <div className="project-top">
-                      <span className="gallery-tag">{cs.industry}</span>
-                      <span className="project-client">{cs.market}</span>
-                    </div>
+                    <span className="gallery-tag">{cs.industry}</span>
                     <h3>{cs.title}</h3>
                     <p>{cs.objective}</p>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginTop: "18px" }}>
+                    <div className="cs-card-actions">
                       <Link href={`/case-studies/${cs.slug}`} className="project-link" style={{ marginTop: 0 }}>
                         View breakdown <ArrowUpRight size={15} />
                       </Link>
