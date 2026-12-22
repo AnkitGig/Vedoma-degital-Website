@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 
 const NAV = [
@@ -30,13 +30,13 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href="/contact?intent=free-seo-audit" className="btn btn-black nav-cta-mobile" onClick={() => setOpen(false)}>
-            Free SEO Audit <ArrowUpRight size={14} />
+          <Link href="/contact?intent=free-seo-audit" className="btn btn-grad nav-cta-mobile" onClick={() => setOpen(false)}>
+            Free SEO Audit <ArrowRight size={15} />
           </Link>
         </nav>
 
-        <Link href="/contact?intent=free-seo-audit" className="btn btn-black header-cta">
-          Free SEO Audit <ArrowUpRight size={14} />
+        <Link href="/contact?intent=free-seo-audit" className="btn btn-grad header-cta">
+          Free SEO Audit <ArrowRight size={15} />
         </Link>
 
         <button
