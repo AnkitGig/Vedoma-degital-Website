@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: "/icon.png", apple: "/icon.png" },
   manifest: "/manifest.webmanifest",
   ...(gscVerification ? { verification: { google: gscVerification } } : {}),
 };
@@ -80,9 +80,11 @@ const jsonLd = {
       url: SITE.url,
       description: SITE.description,
       slogan: SITE.tagline,
-      logo: `${SITE.url}/icon.svg`,
+      logo: `${SITE.url}/icon.png`,
       image: `${SITE.url}/images/og-image.jpg`,
       email: SITE.email,
+      telephone: SITE.phone,
+      priceRange: "$$",
       address: {
         "@type": "PostalAddress",
         streetAddress: SITE.streetAddress,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Calendar, Clock, Mail, MapPin, Search } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, Mail, MapPin, Phone, Search } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 const SERVICES = [
@@ -113,6 +113,12 @@ export default function Contact() {
                 <Mail size={15} />
               </span>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+            <li>
+              <span className="contact-meta-icon">
+                <Phone size={15} />
+              </span>
+              <a href={SITE.phoneHref}>{SITE.phone}</a>
             </li>
             <li>
               <span className="contact-meta-icon">

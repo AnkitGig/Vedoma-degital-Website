@@ -13,6 +13,9 @@ export default function Footer() {
           <p className="f-email">
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
+          <p className="f-email">
+            <a href={SITE.phoneHref}>{SITE.phone}</a>
+          </p>
         </div>
 
         <div className="f-cols">

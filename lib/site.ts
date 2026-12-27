@@ -11,6 +11,8 @@ export const SITE = {
   country: "IN",
   fullAddress: "Treeinova Technologies, Kanadia Rd, Sector A, Sanvid Nagar, Indore, Madhya Pradesh 452018",
   email: "vedomacare@gmail.com",
+  phone: "+91 99938 07442",
+  phoneHref: "tel:+919993807442",
 };
 
 export const SERVICES = [
